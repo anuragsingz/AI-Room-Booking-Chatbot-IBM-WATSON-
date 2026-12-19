@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Room Booking Chatbot — Marina Chatbot Hotel</title>
+    <meta
+      name="description"
+      content="Interactive AI Room Booking Chatbot powered by the IBM Watson Assistant dialog skill (skill-Room-Booking.json) for Marina Chatbot Hotel, Chennai."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">M</div>
+          <div>
+            <h1>Marina Chatbot Hotel</h1>
+            <p class="subtitle">AI Room Booking Assistant</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h2>Hotel Details</h2>
+          <dl>
+            <div>
+              <dt>Address</dt>
+              <dd>No.12, Marina Main Road, Chennai 60001</dd>
+            </div>
+            <div>
+              <dt>Opening Hours</dt>
+              <dd>Mon–Fri: 10am – 8pm<br />Sat–Sun: 11am – 6pm</dd>
+            </div>
+            <div>
+              <dt>Booking Window</dt>
+              <dd>11:00am – 5:00pm</dd>
+            </div>
+            <div>
+              <dt>Closed Holidays</dt>
+              <dd>Christmas &amp; New Year&apos;s</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="info-card">
+          <div class="card-head">
+            <h2>Skill Inspector</h2>
+            <span id="skill-status" class="pill pill-muted">Loading…</span>
+          </div>
+          <p class="inspector-line">
+            <span class="muted">Last intent:</span>
+            <code id="last-intent">—</code>
+          </p>
+          <p class="inspector-line">
+            <span class="muted">Active flow:</span>
+            <code id="active-flow">idle</code>
+          </p>
+          <div class="slots-grid">
+            <div class="slot-item"><span>$date</span><strong id="slot-date">—</strong></div>
+            <div class="slot-item"><span>$time</span><strong id="slot-time">—</strong></div>
+            <div class="slot-item"><span>$phone</span><strong id="slot-phone">—</strong></div>
+            <div class="slot-item"><span>$confirm</span><strong id="slot-confirm">—</strong></div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h2>Confirmed Requests</h2>
+          <div id="bookings-list" class="bookings-list">
+            <p class="empty-note">No bookings submitted in this session yet.</p>
+          </div>
+        </div>
+
+        <div class="sidebar-links">
+          <a href="/demo.gif" target="_blank" rel="noreferrer">View Watson Demo GIF</a>
+          <a
+            href="https://github.com/anuragsingz/AI-Room-Booking-Chatbot-IBM-WATSON-"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub Repository
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Chat Area -->
+      <main class="chat-panel">
+        <header class="chat-header">
+          <div>
+            <div class="status-row">
+              <span class="dot"></span>
+              <strong>AI Room Booking Concierge</strong>
+            </div>
+            <p class="header-sub">
+              Runs directly from <code>skill-Room-Booking.json</code> (IBM Watson Assistant dialog flow)
+            </p>
+          </div>
+          <button id="reset-btn" type="button" class="btn-ghost">Reset chat</button>
+        </header>
+
+        <section id="messages" class="messages" aria-live="polite"></section>
+
+        <div class="quick-prompts" aria-label="Suggested prompts">
+          <button type="button" class="chip" data-prompt="I want to book a room">Book a room</button>
+          <button type="button" class="chip" data-prompt="What are your hours?">Opening hours</button>
+          <button type="button" class="chip" data-prompt="Where are you located?">Location</button>
+          <button type="button" class="chip" data-prompt="Directions from Chennai Lighthouse">From Lighthouse</button>
+          <button type="button" class="chip" data-prompt="Directions from Mahatma Gandhi Statue">From Gandhi Statue</button>
+          <button type="button" class="chip" data-prompt="Are you open on Christmas?">Holiday hours</button>
+          <button type="button" class="chip" data-prompt="help">Help</button>
+        </div>
+
+        <form id="chat-form" class="composer">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Ask about hours, directions, or say “I want to book a room”…"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="btn-send">Send</button>
+        </form>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
